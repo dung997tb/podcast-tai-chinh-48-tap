@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hiểu tiền, hiểu kinh tế, xây dựng tài sản — Podcast 48 tập</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e95420">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Podcast tài chính kinh tế 48 tập, giọng Xuân Vĩnh. Nghe từng tập, tự chuyển tập tiếp theo.">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--accent:#e95420;--accent-soft:#fdeee7}
@@ -68,13 +73,14 @@ input[type=range]{flex:1;accent-color:var(--accent);height:28px}
 </div>
 </div>
 
-<audio id="audio" preload="metadata"></audio>
+<audio id="audio" preload="auto"></audio>
+<audio id="preloadNext" preload="auto" style="display:none"></audio>
 <script>
 const EPS = [{"n": 1, "title": "Tiền Là Gì Bản Chất Của Hệ Thống Tiền Tệ", "src": "audio/tap-01.mp3", "dur": 303}, {"n": 2, "title": "Tài Sản, Tiêu Sản Và Nợ Phải Trả", "src": "audio/tap-02.mp3", "dur": 288}, {"n": 3, "title": "Dòng Tiền Và Bảng Cân Đối Kế Toán", "src": "audio/tap-03.mp3", "dur": 280}, {"n": 4, "title": "Lãi Đơn, Lãi Kép Và Sức Mạnh Thời Gian", "src": "audio/tap-04.mp3", "dur": 272}, {"n": 5, "title": "Lạm Phát Và Sức Mua", "src": "audio/tap-05.mp3", "dur": 264}, {"n": 6, "title": "Giá Trị Thời Gian Của Tiền", "src": "audio/tap-06.mp3", "dur": 269}, {"n": 7, "title": "Chi Phí Cơ Hội Và Phân Bổ Vốn", "src": "audio/tap-07.mp3", "dur": 259}, {"n": 8, "title": "Tài Chính Cá Nhân Và Tài Sản Ròng", "src": "audio/tap-08.mp3", "dur": 260}, {"n": 9, "title": "Ngân Hàng Thương Mại Hoạt Động Như Thế Nào", "src": "audio/tap-09.mp3", "dur": 272}, {"n": 10, "title": "Ngân Hàng Tạo Tiền Thông Qua Tín Dụng", "src": "audio/tap-10.mp3", "dur": 278}, {"n": 11, "title": "Ngân Hàng Trung Ương Và Fed", "src": "audio/tap-11.mp3", "dur": 269}, {"n": 12, "title": "Lãi Suất Danh Nghĩa Và Lãi Suất Thực", "src": "audio/tap-12.mp3", "dur": 268}, {"n": 13, "title": "Trái Phiếu Chính Phủ Mỹ Và Lợi Suất Treasury", "src": "audio/tap-13.mp3", "dur": 267}, {"n": 14, "title": "Cung Tiền M1, M2 Và Thanh Khoản", "src": "audio/tap-14.mp3", "dur": 264}, {"n": 15, "title": "Nợ Công, Thâm Hụt Ngân Sách Và Tài Trợ Chính Phủ", "src": "audio/tap-15.mp3", "dur": 266}, {"n": 16, "title": "Hệ Thống Đồng Đô La Mỹ", "src": "audio/tap-16.mp3", "dur": 264}, {"n": 17, "title": "Đòn Bẩy Tài Chính", "src": "audio/tap-17.mp3", "dur": 286}, {"n": 18, "title": "Nợ Tốt Và Nợ Xấu Cách Phân Loại Có Điều Kiện", "src": "audio/tap-18.mp3", "dur": 269}, {"n": 19, "title": "Vay Mua Nhà Ngân Hàng Kiếm Tiền Như Thế Nào", "src": "audio/tap-19.mp3", "dur": 266}, {"n": 20, "title": "Cơ Chế Trả Gốc Và Lãi", "src": "audio/tap-20.mp3", "dur": 257}, {"n": 21, "title": "Lạm Phát Và Người Đi Vay", "src": "audio/tap-21.mp3", "dur": 259}, {"n": 22, "title": "Dùng Vốn Vay Để Đầu Tư", "src": "audio/tap-22.mp3", "dur": 264}, {"n": 23, "title": "ROE, ROA Và ROI", "src": "audio/tap-23.mp3", "dur": 262}, {"n": 24, "title": "Đòn Bẩy Trong Bất Động Sản Và Doanh Nghiệp", "src": "audio/tap-24.mp3", "dur": 272}, {"n": 25, "title": "Thị Trường Chứng Khoán Vận Hành Ra Sao", "src": "audio/tap-25.mp3", "dur": 256}, {"n": 26, "title": "Cổ Phiếu Và Quyền Sở Hữu Doanh Nghiệp", "src": "audio/tap-26.mp3", "dur": 252}, {"n": 27, "title": "Trái Phiếu Và Thu Nhập Cố Định", "src": "audio/tap-27.mp3", "dur": 257}, {"n": 28, "title": "ETF, Quỹ Chỉ Số Và Đa Dạng Hóa", "src": "audio/tap-28.mp3", "dur": 255}, {"n": 29, "title": "Đầu Tư Giá Trị", "src": "audio/tap-29.mp3", "dur": 248}, {"n": 30, "title": "Warren Buffett Và Tư Duy Phân Bổ Vốn", "src": "audio/tap-30.mp3", "dur": 259}, {"n": 31, "title": "Bất Động Sản Và Dòng Tiền Cho Thuê", "src": "audio/tap-31.mp3", "dur": 262}, {"n": 32, "title": "Xây Dựng Danh Mục Đầu Tư", "src": "audio/tap-32.mp3", "dur": 259}, {"n": 33, "title": "GDP, GNP Và Tăng Trưởng Kinh Tế", "src": "audio/tap-33.mp3", "dur": 272}, {"n": 34, "title": "Chu Kỳ Kinh Tế Và Suy Thoái", "src": "audio/tap-34.mp3", "dur": 257}, {"n": 35, "title": "Chính Sách Tiền Tệ Và Chính Sách Tài Khóa", "src": "audio/tap-35.mp3", "dur": 259}, {"n": 36, "title": "Fed, Lãi Suất Và Thị Trường Toàn Cầu", "src": "audio/tap-36.mp3", "dur": 264}, {"n": 37, "title": "Tỷ Giá USD, JPY Và Các Đồng Tiền Lớn", "src": "audio/tap-37.mp3", "dur": 272}, {"n": 38, "title": "Dầu Mỏ, Vàng Và Hàng Hóa", "src": "audio/tap-38.mp3", "dur": 258}, {"n": 39, "title": "Khủng Hoảng Tài Chính Năm 2008", "src": "audio/tap-39.mp3", "dur": 266}, {"n": 40, "title": "Khủng Hoảng Nợ, Bong Bóng Tài Sản Và Lây Lan Tài Chính", "src": "audio/tap-40.mp3", "dur": 266}, {"n": 41, "title": "Đọc Báo Cáo Tài Chính Doanh Nghiệp", "src": "audio/tap-41.mp3", "dur": 255}, {"n": 42, "title": "Phân Tích Lợi Nhuận Và Dòng Tiền", "src": "audio/tap-42.mp3", "dur": 254}, {"n": 43, "title": "Định Giá Doanh Nghiệp Bằng DCF", "src": "audio/tap-43.mp3", "dur": 273}, {"n": 44, "title": "Quản Trị Rủi Ro Và Xác Suất", "src": "audio/tap-44.mp3", "dur": 262}, {"n": 45, "title": "Tài Chính Hành Vi Và Tâm Lý Đám Đông", "src": "audio/tap-45.mp3", "dur": 250}, {"n": 46, "title": "Các Trường Phái Kinh Tế", "src": "audio/tap-46.mp3", "dur": 259}, {"n": 47, "title": "Hiệu Ứng Cantillon Và Bất Bình Đẳng Tài Sản", "src": "audio/tap-47.mp3", "dur": 262}, {"n": 48, "title": "Dự Án Tốt Nghiệp Xây Dựng Mô Hình Tài Chính Cá Nhân", "src": "audio/tap-48.mp3", "dur": 319}];
 const audio=document.getElementById('audio'),list=document.getElementById('list'),now=document.getElementById('now');
 const seek=document.getElementById('seek'),cur=document.getElementById('cur'),dur=document.getElementById('dur');
 const playIcon=document.getElementById('playIcon');
-let idx=-1,autoNext=localStorage.getItem('autoNext')!=='0';
+let idx=-1,userPaused=false,autoNext=localStorage.getItem('autoNext')!=='0';
 const speeds=[0.75,1,1.25,1.5,1.75,2];let speedI=1;
 const fmt=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const done=JSON.parse(localStorage.getItem('doneEps')||'[]');
@@ -90,15 +96,15 @@ function mark(){
 }
 function play(i,pos,scroll){
   if(i<0||i>=EPS.length)return;
-  idx=i;audio.src=EPS[i].src;audio.playbackRate=speeds[speedI];
+  idx=i;userPaused=false;audio.src=EPS[i].src;const pn=document.getElementById('preloadNext');if(EPS[i+1])pn.src=EPS[i+1].src;audio.playbackRate=speeds[speedI];
   audio.addEventListener('loadedmetadata',function h(){audio.removeEventListener('loadedmetadata',h);if(pos)audio.currentTime=pos;});
   audio.play();mark();
   if(scroll)document.getElementById('ep'+i).scrollIntoView({block:'center',behavior:'smooth'});
-  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:`Tập ${EPS[i].n}. ${EPS[i].title}`,artist:'Hiểu tiền, hiểu kinh tế, xây dựng tài sản',album:'Podcast 48 tập · Xuân Vĩnh'});}
+  if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:`Tập ${EPS[i].n}. ${EPS[i].title}`,artist:'Hiểu tiền, hiểu kinh tế, xây dựng tài sản',album:'Podcast 48 tập · Xuân Vĩnh',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});}
 }
 document.getElementById('playBtn').onclick=()=>{
   if(idx<0){const s=JSON.parse(localStorage.getItem('resume')||'null');play(s?s.i:0,s?s.t:0,false);return;}
-  audio.paused?audio.play():audio.pause();
+  if(audio.paused){userPaused=false;audio.play();}else{userPaused=true;audio.pause();}
 };
 document.getElementById('nextBtn').onclick=()=>play(Math.min(idx+1,EPS.length-1),0,true);
 document.getElementById('prevBtn').onclick=()=>{if(audio.currentTime>5){audio.currentTime=0;}else play(Math.max(idx-1,0),0,true);};
@@ -110,10 +116,20 @@ const autoBtn=document.getElementById('autoBtn'),autoNote=document.getElementByI
 function autoUI(){autoNote.textContent='Tự chuyển tập: '+(autoNext?'bật':'tắt');autoBtn.style.color=autoNext?'var(--accent)':'var(--muted)';}
 autoBtn.onclick=()=>{autoNext=!autoNext;localStorage.setItem('autoNext',autoNext?'1':'0');autoUI();};
 autoUI();
-audio.addEventListener('play',()=>playIcon.innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>');
-audio.addEventListener('pause',()=>playIcon.innerHTML='<path d="M8 5v14l11-7z"/>');
+audio.addEventListener('play',()=>{userPaused=false;if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing';playIcon.innerHTML='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';});
+audio.addEventListener('pause',()=>{
+  playIcon.innerHTML='<path d="M8 5v14l11-7z"/>';
+  if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused';
+  // Hệ điều hành tự ngắt khi tắt màn hình mà người dùng không bấm dừng: thử phát lại.
+  if(!userPaused&&idx>=0&&!audio.ended&&audio.currentTime>0){
+    setTimeout(()=>{if(!userPaused&&audio.paused&&!audio.ended)audio.play().catch(()=>{});},800);
+  }
+});
 audio.addEventListener('timeupdate',()=>{
   if(audio.duration){seek.value=Math.round(audio.currentTime/audio.duration*1000);cur.textContent=fmt(audio.currentTime);dur.textContent=fmt(audio.duration);}
+  if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&audio.duration){
+    try{navigator.mediaSession.setPositionState({duration:audio.duration,playbackRate:audio.playbackRate,position:Math.min(audio.currentTime,audio.duration)});}catch(e){}
+  }
   if(idx>=0&&Math.floor(audio.currentTime)%5===0)localStorage.setItem('resume',JSON.stringify({i:idx,t:audio.currentTime}));
 });
 seek.addEventListener('input',()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration;});
@@ -123,6 +139,10 @@ audio.addEventListener('ended',()=>{
   else if(idx>=EPS.length-1)now.innerHTML='Đã nghe hết 48 tập. <span>Chúc mừng mày.</span>';
 });
 if('mediaSession' in navigator){
+  navigator.mediaSession.setActionHandler('play',()=>{userPaused=false;audio.play();});
+  navigator.mediaSession.setActionHandler('pause',()=>{userPaused=true;audio.pause();});
+  navigator.mediaSession.setActionHandler('stop',()=>{userPaused=true;audio.pause();});
+  navigator.mediaSession.setActionHandler('seekto',d=>{if(d.seekTime!=null)audio.currentTime=d.seekTime;});
   navigator.mediaSession.setActionHandler('nexttrack',()=>play(Math.min(idx+1,EPS.length-1),0,false));
   navigator.mediaSession.setActionHandler('previoustrack',()=>play(Math.max(idx-1,0),0,false));
   navigator.mediaSession.setActionHandler('seekforward',()=>audio.currentTime+=30);
